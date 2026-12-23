@@ -1,0 +1,4 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingTop="2dp" android:paddingBottom="2dp">
+    <TextView android:id="@+id/rowSubject" android:layout_width="0dp" android:layout_weight="1.25" android:layout_height="wrap_content" android:text="1. Алгебра" android:textColor="#EEEEF0" android:textSize="11sp" android:maxLines="1"/>
+    <TextView android:id="@+id/rowDetails" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="09:30 – 10:10" android:textColor="#AFAFB4" android:textSize="10sp" android:gravity="end" android:maxLines="1"/>
+</LinearLayout>
