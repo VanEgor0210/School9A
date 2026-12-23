@@ -69,11 +69,13 @@
             android:paddingTop="3dp" />
     </LinearLayout>
 
-    <View
+    <TextView
         android:layout_width="1dp"
         android:layout_height="match_parent"
-        android:layout_marginVertical="7dp"
-        android:background="#38383E" />
+        android:layout_marginTop="7dp"
+        android:layout_marginBottom="7dp"
+        android:background="#38383E"
+        android:text="" />
 
     <LinearLayout
         android:layout_width="0dp"
