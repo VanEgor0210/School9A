@@ -7,27 +7,39 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.widget.RemoteViews
-import android.view.View
-import android.graphics.Color
-import android.widget.TextView
-import android.view.Gravity
-import android.widget.LinearLayout
-import android.util.TypedValue
 
 class ScheduleWidget : AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
-        ids.forEach { update(context, manager, it) }
+        refreshAll(context, manager, ids)
+        WidgetUpdateScheduler.scheduleNextMinute(context)
     }
+
+    override fun onEnabled(context: Context) {
+        super.onEnabled(context)
+        WidgetUpdateScheduler.scheduleNextMinute(context)
+    }
+
+    override fun onDisabled(context: Context) {
+        WidgetUpdateScheduler.cancel(context)
+        super.onDisabled(context)
+    }
+
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
         if (intent.action == ACTION_REFRESH) {
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(ComponentName(context, ScheduleWidget::class.java))
-            onUpdate(context, manager, ids)
+            refreshAll(context, manager, ids)
         }
     }
+
     companion object {
         const val ACTION_REFRESH = "ru.school9a.widget.REFRESH"
+
+        fun refreshAll(context: Context, manager: AppWidgetManager, ids: IntArray) {
+            ids.forEach { update(context, manager, it) }
+        }
+
         fun update(context: Context, manager: AppWidgetManager, id: Int) {
             val s = TimeStatus.calculate()
             val v = RemoteViews(context.packageName, R.layout.widget)
