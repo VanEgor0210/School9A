@@ -1,4 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+
     <application android:theme="@android:style/Theme.Material.NoActionBar" android:label="Расписание 9А" android:allowBackup="true">
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
@@ -9,6 +12,12 @@
                 <action android:name="ru.school9a.widget.REFRESH"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/schedule_widget_info"/>
+        </receiver>
+        <receiver android:name=".WidgetMinuteReceiver" android:exported="false" />
+        <receiver android:name=".WidgetBootReceiver" android:enabled="true" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
         </receiver>
     </application>
 </manifest>
